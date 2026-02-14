@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff5f8f,#ff99c8,#ffc3a0);
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  color:#fff;
+  font-size:20px;
+  animation:float 8s linear infinite;
+  opacity:0.7;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);opacity:0}
+  to{transform:translateY(-10vh);opacity:1}
+}
+
+.overlay{
+  position:fixed;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.45);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.popup{
+  background:white;
+  padding:35px;
+  border-radius:25px;
+  width:88%;
+  max-width:420px;
+  text-align:center;
+  box-shadow:0 25px 60px rgba(0,0,0,0.4);
+  animation:pop 0.6s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(0.6);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+h1{
+  color:#ff4f7b;
+  margin-bottom:15px;
+}
+
+p{
+  color:#444;
+  font-size:17px;
+  line-height:1.7;
+  min-height:90px;
+}
+
+button{
+  margin-top:20px;
+  padding:13px 28px;
+  border:none;
+  background:#ff4f7b;
+  color:white;
+  font-size:17px;
+  border-radius:40px;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(255,79,123,0.5);
+}
+
+button:hover{
+  background:#ff2f65;
+}
+
+.final{
+  position:absolute;
+  color:white;
+  font-size:32px;
+  text-align:center;
+  padding:20px;
+  animation:fadeIn 2s ease forwards;
+}
+
+.hidden{display:none;}
+
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6a1d38b1b7.mp3?filename=romantic-ambient-piano-110624.mp3">
+</audio>
+
+<div id="overlay" class="overlay">
+  <div class="popup">
+    <h1>Happy Valentine’s Day ❤️</h1>
+    <p id="text"></p>
+    <button onclick="next()">Next ❤️</button>
+  </div>
+</div>
+
+<div id="final" class="final hidden">
+  I love you — today, tomorrow, forever ❤️
+</div>
+
+<script>
+
+/* Floating hearts generator */
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(15+Math.random()*25)+"px";
+  heart.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),9000);
+},300);
+
+
+/* Messages */
+const messages=[
+
+"Sometimes I wonder what I did to deserve you — you didn’t just enter my life, you quietly became my whole world, like sunrise turning everything warm without making a sound",
+
+"You are my peace on chaotic days, my smile when I forget how to smile, my safe place when everything feels heavy — with you, even silence feels comforting and time passes too fast",
+
+"What we have is precious because it’s real — not indestructible, but something we protect by choosing each other again and again, even on tired, confusing, imperfect days",
+
+"You don’t just love, you give pieces of your soul — and I promise to protect them with care and sincerity, because you are not someone I ever want to be careless with",
+
+"I can’t promise a life without mistakes or hard moments, but I promise I will never stop trying, never stop learning how to love you better, never stop fighting for us",
+
+"If you could see yourself through my eyes, you’d know how unbelievably special, beautiful, and irreplaceable you are to me — someone I thank the universe for every single day",
+
+"No matter where life takes us, my heart will always find its way back to you, because loving you isn’t a choice — it’s as natural as breathing",
+
+"Thank you for being mine, for choosing me, for making my life softer, brighter, and meaningful ❤️"
+
+];
+
+let index=0;
+
+
+/* Typewriter effect */
+function typeText(text){
+  const el=document.getElementById("text");
+  el.textContent="";
+  let i=0;
+  const speed=25;
+
+  function typing(){
+    if(i<text.length){
+      el.textContent+=text.charAt(i);
+      i++;
+      setTimeout(typing,speed);
+    }
+  }
+  typing();
+}
+
+
+/* Next popup */
+function next(){
+
+  document.getElementById("music").play().catch(()=>{});
+
+  if(index<messages.length){
+    typeText(messages[index]);
+    index++;
+  }else{
+    document.getElementById("overlay").style.display="none";
+    document.getElementById("final").classList.remove("hidden");
+  }
+}
+
+/* Show first message */
+next();
+
+</script>
+
+</body>
+</html>
